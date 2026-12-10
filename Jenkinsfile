@@ -31,13 +31,15 @@ pipeline {
       }
     }
 
-    stage('Quality Gate') {
-      steps {
-        timeout(time: 5, unit: 'MINUTES') {
-          waitForQualityGate abortPipeline: true   // fails the build if the gate fails
+   stage('Quality Gate') {
+    steps {
+        timeout(time: 10, unit: 'MINUTES') {
+            waitForQualityGate(
+                abortPipeline: true
+            )
         }
-      }
     }
+}
 
     stage('Docker Build') {
       steps {

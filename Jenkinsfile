@@ -4,7 +4,7 @@ pipeline {
   triggers { githubPush() }   // runs on every commit via GitHub webhook
 
   environment {
-    IMAGE = 'YOUR_DOCKERHUB_USERNAME/cicd-demo'
+    IMAGE = 'arvl7/cicd-demo'
   }
 
   stages {
@@ -47,7 +47,7 @@ pipeline {
 
     stage('Push to DockerHub') {
       steps {
-        withCredentials([usernamePassword(credentialsId: 'dockerhub-creds',
+        withCredentials([usernamePassword(credentialsId: 'Docker-py',
                                           usernameVariable: 'DH_USER',
                                           passwordVariable: 'DH_PASS')]) {
           sh '''
